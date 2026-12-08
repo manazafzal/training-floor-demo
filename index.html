@@ -10,6 +10,7 @@
 @media(prefers-reduced-motion:reduce){.rollPulse .rollBackdrop,.rollPulse strong,.rollPulse p{animation:none}.sweepGraphic{display:none}}
 @media(max-height:590px) and (orientation:landscape){.lift{min-height:0}.liftSticky{position:relative;height:560px}.hero{min-height:30rem}}
 @media(max-width:600px){nav{flex-direction:column;gap:.65rem;padding:.75rem 1.05rem}nav strong{white-space:nowrap;font-size:.94rem}nav div{gap:.35rem .78rem}nav a{font-size:.81rem}.phaseLabel{display:none}.phaseGraphic{top:3.25rem}.liftInner>div:first-child .kicker{max-width:calc(100vw - 112px);line-height:1.4}.liftTitle{max-width:calc(100vw - 110px)}.liftButtons button,.plateSwitch button{min-height:38px}}
+.liftSticky{user-select:none;-webkit-user-select:none}.liftCanvas{user-select:none;-webkit-user-select:none}
 </style></head>
 <body><nav aria-label="Proposal navigation"><strong>THE TRAINING FLOOR</strong><div><a href="#lift">The lift</a><a href="#website">Website</a><a href="#app">App</a><a href="#excel">Excel workflow</a><a href="#launch">Launch</a></div><span class="tag">Studio concept</span></nav>
 <header class="hero" id="hero"><div class="entrance" aria-hidden="true"><div class="entrancePhoto"></div><div class="entryFrame"></div><div class="entryBeam"></div></div><div class="fallback" aria-hidden="true"></div><div class="entryStamp" aria-hidden="true">04 / VYTTILA</div><div class="kicker">Independent coaching concept / Kochi, Kerala</div><h1>Train with <span>purpose.</span></h1><p>A coaching website that gives people a clear first step. A member app that makes the next session clear.</p><div class="actions"><a class="btn" href="#lift">Enter the training floor</a><a class="btn secondary" href="#app">Open the app demo</a></div></header>
@@ -104,7 +105,7 @@ plates.forEach(b=>b.addEventListener('click',()=>{plateCount=Number(b.dataset.pl
 document.getElementById('orbitLeft')?.addEventListener('click',()=>customCamera(-.30));
 document.getElementById('orbitRight')?.addEventListener('click',()=>customCamera(.30));
 document.getElementById('orbitReset')?.addEventListener('click',()=>{orbit=0;draw();});
-cv.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,offset:orbit,engaged:e.pointerType==='mouse'};if(drag.engaged){cv.setPointerCapture?.(e.pointerId);cv.classList.add('is-drag');}});
+cv.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,offset:orbit,engaged:e.pointerType==='mouse'};if(drag.engaged){e.preventDefault();cv.setPointerCapture?.(e.pointerId);cv.classList.add('is-drag');}});
 cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.engaged){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){drag=null;return;}if(Math.abs(dx)<12)return;drag.engaged=true;cv.setPointerCapture?.(e.pointerId);cv.classList.add('is-drag');}orbit=clamp(drag.offset+dx/180,-1.1,1.1);draw();});
 const drop=e=>{if(drag?.id===e.pointerId){drag=null;cv.classList.remove('is-drag');}};
 cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);cv.addEventListener('lostpointercapture',drop);
