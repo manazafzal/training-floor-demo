@@ -1,0 +1,20 @@
+.opening{--film-progress:0;--film-shift:0px}
+.opening .hero-photo{background:#171410 url('film/poster.webp') 57% 51%/cover no-repeat;inset:0;transform:none}
+.opening #opening-cinema{position:absolute;z-index:-2;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;display:block;transition:opacity .25s ease-out}
+.opening.film-live #opening-cinema{opacity:1}
+.opening:after{background:linear-gradient(90deg,#11100de9 0%,#11100dbc 23%,#15100753 54%,transparent 78%),linear-gradient(0deg,#15120e 0%,#15120e40 25%,transparent 65%,#15120e55 100%)}
+.opening .opening-inner{min-height:min(84svh,850px);position:relative;transform:translateY(var(--film-shift));padding-bottom:clamp(44px,7vw,90px)}
+.opening .opening-inner h1{font-size:clamp(73px,10.9vw,156px)}
+.opening .opening-inner h1 em{color:#f6c575}
+.opening .hero-description{font-size:clamp(14px,1.5vw,18px);max-width:350px}
+.opening .beam{position:absolute;z-index:-1;top:-24%;bottom:-22%;left:-40%;width:60%;pointer-events:none;transform:translateX(calc(var(--film-progress)*180%)) skewX(-28deg);background:linear-gradient(90deg,transparent 43%,#ffd18024 48%,#ffd18242 50%,#ffd18014 54%,transparent 59%);mix-blend-mode:screen;opacity:calc(.20 + var(--film-progress)*.28)}
+.opening .notch{height:1px;position:absolute;left:var(--side);right:var(--side);bottom:0;pointer-events:none;background:#f1c66e2b}
+.opening .notch::after{content:"";display:block;position:absolute;inset:0;transform:scaleX(calc(.11 + var(--film-progress)*.89));transform-origin:left;background:linear-gradient(90deg,#f1c66ea1,#f1c66e2b)}
+@media(max-width:730px){
+.opening .hero-photo{background-position:58% 51%}
+.opening .opening-inner{min-height:72svh;padding-bottom:37px}
+.opening .opening-inner h1{font-size:clamp(60px,16.7vw,122px)}
+.opening:after{background:linear-gradient(0deg,#15120e 0%,#17130ce0 20%,#21170a68 64%,transparent 91%),linear-gradient(90deg,#1b12066e,transparent 81%)}
+.opening .beam{opacity:.24}
+}
+@media(prefers-reduced-motion:reduce){.opening #opening-cinema,.opening .beam{display:none}.opening .opening-inner{transform:none}}
